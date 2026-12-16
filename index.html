@@ -24,22 +24,93 @@
       <a-entity id="pravy-paprsek" paprsek-ruky="ruka: right"></a-entity>
     </a-entity>
 
-    <!-- ===== SCÉNA: sem patří objekty aplikace (ukázku nahraďte) ===== -->
-    <a-sky color="#a9d8ff"></a-sky>
-    <a-plane rotation="-90 0 0" width="20" height="20" color="#7bb661"></a-plane>
+    <!-- ===== SCÉNA ===== -->
+    <a-sky id="nebe" color="#a9d8ff"></a-sky>
+    <a-plane rotation="-90 0 0" width="20" height="20" color="#8caf65"></a-plane>
 
-    <!-- Namiř paprskem z ruky a štípni prsty (na PC klik myší) -->
-    <a-box class="clickable" zmen-barvu position="0 1.5 -2.5" color="#e74c3c"></a-box>
+    <!-- Lokace jsou pozadí; vybírají se paprskem a štípnutím. -->
+    <a-entity id="kulisa-paris">
+      <a-cone position="-1.5 1.05 -4.5" radius-bottom="0.42" radius-top="0.04" height="1.8" color="#69727a"></a-cone>
+      <a-box position="-1.5 0.35 -4.5" width="0.9" height="0.12" depth="0.12" color="#69727a"></a-box>
+      <a-box position="-1.5 0.85 -4.5" width="0.55" height="0.08" depth="0.1" color="#69727a"></a-box>
+      <a-box position="-1.5 1.35 -4.5" width="0.3" height="0.07" depth="0.08" color="#69727a"></a-box>
+    </a-entity>
+    <a-entity id="kulisa-egypt" visible="false">
+      <a-cone position="-1.5 0.8 -4.5" radius-bottom="1.1" radius-top="0" height="1.6" color="#d7ae69"></a-cone>
+      <a-cone position="0.4 0.65 -4.6" radius-bottom="0.85" radius-top="0" height="1.3" color="#c99a56"></a-cone>
+      <a-box position="0 0.08 -4.4" width="5" height="0.16" depth="0.5" color="#d7ae69"></a-box>
+    </a-entity>
+    <a-entity id="kulisa-tropics" visible="false">
+      <a-cylinder position="-1.6 0.8 -4.5" radius="0.08" height="1.6" color="#795638"></a-cylinder>
+      <a-cone position="-1.6 1.7 -4.5" radius-bottom="0.65" radius-top="0.05" height="0.5" color="#43834b"></a-cone>
+      <a-cylinder position="1.2 0.65 -4.6" radius="0.07" height="1.3" color="#795638"></a-cylinder>
+      <a-cone position="1.2 1.4 -4.6" radius-bottom="0.55" radius-top="0.04" height="0.45" color="#43834b"></a-cone>
+      <a-box position="0 0.08 -4.4" width="5" height="0.16" depth="0.5" color="#d9c27b"></a-box>
+    </a-entity>
 
-    <!-- Stůl s objekty na dosah ruky -->
-    <a-box position="0 0.4 -0.55" width="1" height="0.8" depth="0.4" color="#8d6e63"></a-box>
-    <!-- Chyť rukou -->
-    <a-sphere grabbable zmen-barvu="udalost: uchopeno" position="-0.2 0.9 -0.5" radius="0.07" color="#3498db"></a-sphere>
-    <!-- Tlačítko: zmáčkni ukazováčkem (na PC klik myší) -->
-    <a-cylinder position="0.2 0.81 -0.5" radius="0.075" height="0.02" color="#444"></a-cylinder>
-    <a-cylinder tlacitko zmen-barvu="udalost: dotyk" position="0.2 0.835 -0.5" radius="0.06" height="0.03" color="#f1c40f"></a-cylinder>
+    <a-text value="Vyber pozadí" position="0 1.85 -2.5" align="center" width="2.5" color="#222"></a-text>
+    <a-sphere class="clickable" vyber-lokace="fond: paris" position="-1.1 1.5 -2.5" radius="0.13" color="#71869a"></a-sphere>
+    <a-text value="Pariz" position="-1.1 1.27 -2.5" align="center" width="2" color="#222"></a-text>
+    <a-sphere class="clickable" vyber-lokace="fond: egypt" position="0 1.5 -2.5" radius="0.13" color="#d7ae69"></a-sphere>
+    <a-text value="Egypt" position="0 1.27 -2.5" align="center" width="2" color="#222"></a-text>
+    <a-sphere class="clickable" vyber-lokace="fond: tropics" position="1.1 1.5 -2.5" radius="0.13" color="#43834b"></a-sphere>
+    <a-text value="Tropy" position="1.1 1.27 -2.5" align="center" width="2" color="#222"></a-text>
 
-    <a-text value="Ahoj VR!" position="0 2.4 -2.5" align="center" width="4" color="#222"></a-text>
+    <!-- Stojan s plátnem, předlohou a paletou na dosah ruky. -->
+    <a-box position="0 0.99 -0.57" width="0.82" height="0.76" depth="0.06" color="#795548"></a-box>
+    <a-box position="0 0.99 -0.52" width="0.72" height="0.66" depth="0.04" color="#fff8e8"></a-box>
+    <a-box position="0 0.48 -0.59" width="0.12" height="0.56" depth="0.1" color="#795548"></a-box>
+    <a-box position="0 0.2 -0.59" width="0.7" height="0.08" depth="0.22" color="#795548"></a-box>
+
+    <a-text value="OMALOVANKY" position="0 1.27 -0.47" align="center" width="2" color="#333"></a-text>
+    <a-text value="PREDLOHA" position="0.55 1.15 -0.47" align="center" width="2" color="#333"></a-text>
+
+    <!-- Úroveň 1: horkovzdušný balón. -->
+    <a-entity id="level-balon">
+      <a-circle position="0 1.02 -0.46" radius="0.14" color="#d9d9d9" dotyk oblast-omalovanky="barva: #e74c3c"></a-circle>
+      <a-box position="0 0.84 -0.46" width="0.12" height="0.09" depth="0.07" color="#d9d9d9" dotyk oblast-omalovanky="barva: #8d6e63"></a-box>
+      <a-box position="0 0.91 -0.46" width="0.025" height="0.07" depth="0.025" color="#8d6e63"></a-box>
+      <a-circle position="0.55 1.02 -0.46" radius="0.1" color="#e74c3c"></a-circle>
+      <a-box position="0.55 0.88 -0.46" width="0.09" height="0.07" depth="0.03" color="#8d6e63"></a-box>
+    </a-entity>
+
+    <!-- Úroveň 2: ryba. -->
+    <a-entity id="level-ryba" visible="false">
+      <a-circle position="0 0.98 -0.46" radius="0.15" color="#d9d9d9" dotyk oblast-omalovanky="barva: #f1c40f"></a-circle>
+      <a-cone position="-0.2 0.98 -0.46" rotation="0 0 90" radius-bottom="0.09" radius-top="0.02" height="0.14" color="#d9d9d9" dotyk oblast-omalovanky="barva: #3498db"></a-cone>
+      <a-circle position="0.07 1.03 -0.43" radius="0.025" color="#222"></a-circle>
+      <a-circle position="0.55 0.98 -0.46" radius="0.12" color="#f1c40f"></a-circle>
+      <a-cone position="0.4 0.98 -0.46" rotation="0 0 90" radius-bottom="0.07" radius-top="0.02" height="0.1" color="#3498db"></a-cone>
+    </a-entity>
+
+    <!-- Úroveň 3: květina. -->
+    <a-entity id="level-kvetina" visible="false">
+      <a-box position="0 0.83 -0.46" width="0.07" height="0.2" depth="0.07" color="#d9d9d9" dotyk oblast-omalovanky="barva: #2ecc71"></a-box>
+      <a-circle position="0 1.12 -0.46" radius="0.065" color="#d9d9d9" dotyk oblast-omalovanky="barva: #e74c3c"></a-circle>
+      <a-circle position="0.15 0.98 -0.46" radius="0.065" color="#d9d9d9" dotyk oblast-omalovanky="barva: #e74c3c"></a-circle>
+      <a-circle position="0 0.84 -0.46" radius="0.065" color="#d9d9d9" dotyk oblast-omalovanky="barva: #e74c3c"></a-circle>
+      <a-circle position="-0.15 0.98 -0.46" radius="0.065" color="#d9d9d9" dotyk oblast-omalovanky="barva: #e74c3c"></a-circle>
+      <a-circle position="0 0.98 -0.43" radius="0.06" color="#d9d9d9" dotyk oblast-omalovanky="barva: #f1c40f"></a-circle>
+      <a-box position="0.55 1.02 -0.46" width="0.07" height="0.18" depth="0.07" color="#2ecc71"></a-box>
+      <a-circle position="0.55 1.12 -0.46" radius="0.05" color="#e74c3c"></a-circle>
+      <a-circle position="0.67 1.02 -0.46" radius="0.05" color="#e74c3c"></a-circle>
+      <a-circle position="0.55 0.9 -0.46" radius="0.05" color="#e74c3c"></a-circle>
+      <a-circle position="0.43 1.02 -0.46" radius="0.05" color="#e74c3c"></a-circle>
+      <a-circle position="0.55 1.02 -0.43" radius="0.04" color="#f1c40f"></a-circle>
+    </a-entity>
+
+    <!-- Paleta: dotkni se barvy; Další: namiř a štípni. -->
+    <a-text value="BARVA" position="-0.27 0.69 -0.45" align="center" width="2" color="#333"></a-text>
+    <a-circle position="-0.2 0.68 -0.45" radius="0.055" color="#e74c3c" dotyk paleta-barva="barva: #e74c3c"></a-circle>
+    <a-circle position="-0.07 0.68 -0.45" radius="0.055" color="#3498db" dotyk paleta-barva="barva: #3498db"></a-circle>
+    <a-circle position="0.06 0.68 -0.45" radius="0.055" color="#2ecc71" dotyk paleta-barva="barva: #2ecc71"></a-circle>
+    <a-circle position="0.19 0.68 -0.45" radius="0.055" color="#f1c40f" dotyk paleta-barva="barva: #f1c40f"></a-circle>
+    <a-circle position="0.32 0.68 -0.45" radius="0.055" color="#8d6e63" dotyk paleta-barva="barva: #8d6e63"></a-circle>
+    <a-box id="dalsi" class="clickable" position="0.53 0.68 -0.45" width="0.16" height="0.09" depth="0.08" color="#5b9b66"></a-box>
+    <a-text value="DALSI" position="0.53 0.68 -0.39" align="center" width="2" color="#fff"></a-text>
+    <a-text id="stav" value="Vybarvi obrazek podle predlohy." position="0 0.59 -0.45" align="center" width="2.5" color="#333"></a-text>
+
+    <a-entity id="omalovanka" omalovanka></a-entity>
 
   </a-scene>
 </body>
