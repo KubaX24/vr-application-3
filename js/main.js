@@ -39,14 +39,11 @@ AFRAME.registerComponent('paleta-barva', {
 });
 
 AFRAME.registerComponent('oblast-omalovanky', {
-  schema: {
-    barva: { default: '#e74c3c' }
-  },
   init: function () {
-    this.spravne = false;
+    this.vybarveno = false;
     var obarvi = () => {
       var omalovanka = this.el.sceneEl.querySelector('#omalovanka').components.omalovanka;
-      omalovanka.vybarvi(this.el, this.data.barva);
+      omalovanka.vybarvi(this.el);
     };
     this.el.addEventListener('dotyk', obarvi);
     this.el.addEventListener('click', obarvi);
@@ -111,10 +108,9 @@ AFRAME.registerComponent('omalovanka', {
     this.vzorekBarvy.setAttribute('color', barva);
     this.textStavu.setAttribute('value', 'Barva vybrana, muzes malovat.');
   },
-  vybarvi: function (oblast, spravnaBarva) {
+  vybarvi: function (oblast) {
     oblast.setAttribute('color', this.aktualniBarva);
-    oblast.components['oblast-omalovanky'].spravne =
-      this.aktualniBarva.toLowerCase() === spravnaBarva.toLowerCase();
+    oblast.components['oblast-omalovanky'].vybarveno = true;
     this.aktualizujStav();
   },
   jeUrovenHotova: function () {
@@ -124,20 +120,20 @@ AFRAME.registerComponent('omalovanka', {
     var oblasti = this.prvkyUrovni[this.aktualniUroven].querySelectorAll('[oblast-omalovanky]');
     return oblasti.length > 0 && Array.prototype.every.call(oblasti, function (oblast) {
       return oblast.components['oblast-omalovanky'] &&
-        oblast.components['oblast-omalovanky'].spravne;
+        oblast.components['oblast-omalovanky'].vybarveno;
     });
   },
   aktualizujStav: function () {
     this.textStavu.setAttribute(
       'value',
       this.jeUrovenHotova()
-        ? 'Spravne! Klikni na Dalsi.'
-        : 'Vybarvi obrazek podle predlohy.'
+        ? 'Hotovo! Klikni na Dalsi.'
+        : 'Vybarvi jednotlive casti podle sebe.'
     );
   },
   dalsiUroven: function () {
     if (!this.jeUrovenHotova()) {
-      this.textStavu.setAttribute('value', 'Nejdriv oprav barvy podle predlohy.');
+      this.textStavu.setAttribute('value', 'Nejdriv vybarvi vsechny casti obrazku.');
       return;
     }
 
